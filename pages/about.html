@@ -1,0 +1,1077 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Learn about ECONETICS, an international wildlife biology and conservation consultancy.">
+
+  <title>About ECONETICS | Wildlife Biology & Conservation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <style>
+    :root {
+      --forest: #173f35;
+      --deep: #102e28;
+      --leaf: #6c8b62;
+      --lime: #d5e5a1;
+      --cream: #e8dfc9;
+      --sand: #d9c39d;
+      --sage: #b6c29a;
+      --moss: #78875a;
+      --terracotta: #a85f40;
+      --walnut: #493426;
+      --dark-brown: #30251d;
+      --muted: #b9b29c;
+      --line: rgba(232, 223, 201, .18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--cream);
+      background: var(--deep);
+      font: 16px/1.65 "DM Sans", sans-serif;
+    }
+
+    h1, h2, h3 {
+      font-family: "Manrope", sans-serif;
+      letter-spacing: -.04em;
+      line-height: 1.15;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1140px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .74rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: .9rem;
+      transition: .2s ease;
+    }
+
+    .primary {
+      background: var(--lime);
+      color: var(--deep);
+    }
+
+    .primary:hover {
+      background: var(--sand);
+      transform: translateY(-2px);
+    }
+
+    /* ORIGINAL SITE HEADER */
+
+    .header {
+      position: relative;
+      z-index: 5;
+      background: var(--dark-brown);
+      color: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      font: 800 1.15rem Manrope, sans-serif;
+      letter-spacing: .13em;
+    }
+
+    .brand svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--lime);
+      font: 500 .5rem "DM Sans", sans-serif;
+      letter-spacing: .1em;
+      opacity: .85;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: .88rem;
+    }
+
+    .links a {
+      color: var(--cream);
+      transition: color .2s ease;
+    }
+
+    .links a:hover,
+    .links a.active {
+      color: var(--lime);
+    }
+
+    .links .navbtn {
+      border: 1px solid rgba(232, 223, 201, .55);
+      padding: 9px 13px;
+    }
+
+    .links .navbtn:hover {
+      border-color: var(--lime);
+    }
+
+    .menu {
+      display: none;
+      background: none;
+      color: var(--cream);
+      border: 1px solid rgba(232, 223, 201, .55);
+      padding: 8px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    /* ABOUT INTRO */
+
+    .about-hero {
+      padding: 40px 0;
+      background:
+        radial-gradient(ellipse at 10% 10%, #526b4233, transparent 45%),
+        var(--forest);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .hero-copy h1 {
+      margin: 13px 0 18px;
+      max-width: 560px;
+      color: var(--cream);
+      font-size: clamp(2.5rem, 4.6vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -.06em;
+    }
+
+    .hero-copy h1 span {
+      color: var(--lime);
+    }
+
+    .hero-lead {
+      margin: 0 0 12px;
+      color: var(--sand);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    .hero-description {
+      margin: 0 0 22px;
+      color: #d0cbb4;
+      font-size: .92rem;
+      line-height: 1.8;
+    }
+
+    /* RAINFOREST PHOTO */
+
+    .forest-visual {
+      position: relative;
+      min-height: 410px;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid rgba(232, 223, 201, .25);
+      background: var(--moss);
+    }
+
+    .forest-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 52%;
+    }
+
+    .forest-visual::after {
+      content: "";
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(16, 46, 40, .92)
+      );
+      pointer-events: none;
+    }
+
+    .visual-label {
+      position: absolute;
+      z-index: 1;
+      right: 18px;
+      bottom: 18px;
+      left: 18px;
+      padding: 15px 17px;
+      border-left: 3px solid var(--lime);
+      background: rgba(16, 46, 40, .88);
+    }
+
+    .visual-label strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--lime);
+      font: 700 1.08rem Manrope, sans-serif;
+    }
+
+    .visual-label span {
+      color: var(--cream);
+      font-size: .82rem;
+    }
+
+    /* VALUES */
+
+    .values-strip {
+      padding: 20px 0;
+      background: var(--sand);
+      color: var(--walnut);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .value-check {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--lime);
+      font-weight: 800;
+    }
+
+    .value-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--walnut);
+      font-size: .92rem;
+    }
+
+    .value-item p {
+      margin: 0;
+      color: #65503a;
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    /* EXECUTIVE SUMMARY */
+
+    .summary-section {
+      padding: 38px 0;
+      background: var(--walnut);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: start;
+      gap: 42px;
+    }
+
+    .summary-grid h2 {
+      margin: 12px 0 0;
+      color: var(--sand);
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    }
+
+    .summary-copy p {
+      margin: 0 0 12px;
+      color: #ded0b8;
+      font-size: .91rem;
+      line-height: 1.8;
+    }
+
+    .summary-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-copy strong {
+      color: var(--lime);
+    }
+
+    /* MISSION AND PRINCIPLES */
+
+    .mission-section {
+      padding: 38px 0;
+      background: var(--cream);
+      color: var(--forest);
+    }
+
+    .mission-panel {
+      display: grid;
+      grid-template-columns: .62fr 1.38fr;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 27px;
+      background: var(--terracotta);
+      color: #fff0d9;
+      border-bottom: 4px solid var(--walnut);
+    }
+
+    .mission-panel .eyebrow {
+      color: #f4dfb6;
+    }
+
+    .mission-panel h2 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+      line-height: 1.5;
+      letter-spacing: -.025em;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .principle-card {
+      padding: 18px;
+      border: 1px solid rgba(73, 52, 38, .15);
+      border-radius: 3px;
+      background: var(--sand);
+      transition: transform .2s ease;
+    }
+
+    .principle-card:nth-child(2) {
+      background: var(--sage);
+    }
+
+    .principle-card:nth-child(3) {
+      background: #d6b796;
+    }
+
+    .principle-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .principle-number {
+      display: inline-block;
+      margin-bottom: 11px;
+      padding: 5px 8px;
+      background: var(--forest);
+      color: var(--lime);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .principle-card h3 {
+      margin: 0 0 7px;
+      color: var(--walnut);
+      font-size: 1rem;
+    }
+
+    .principle-card p {
+      margin: 0;
+      color: #5d503e;
+      font-size: .83rem;
+      line-height: 1.7;
+    }
+
+    /* CORE CAPABILITIES */
+
+    .capabilities-section {
+      padding: 40px 0;
+      background: var(--moss);
+      color: var(--dark-brown);
+    }
+
+    .capabilities-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 21px;
+    }
+
+    .capabilities-header .eyebrow {
+      color: var(--dark-brown);
+    }
+
+    .capabilities-header .section-title {
+      margin: 10px 0 0;
+      color: var(--dark-brown);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+    }
+
+    .section-copy {
+      max-width: 440px;
+      margin: 0;
+      color: #f0e5cb;
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .capability-card {
+      position: relative;
+      overflow: hidden;
+      padding: 19px 21px;
+      border: 1px solid rgba(48, 37, 29, .17);
+      border-radius: 3px;
+      background: var(--cream);
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .capability-card::before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: var(--terracotta);
+      content: "";
+    }
+
+    .capability-card:hover {
+      transform: translateY(-3px);
+      background: var(--sand);
+    }
+
+    .capability-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .capability-number {
+      color: var(--leaf);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .capability-icon {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--lime);
+      font-size: 1rem;
+    }
+
+    .capability-card h3 {
+      margin: 0 0 7px;
+      color: var(--walnut);
+      font-size: 1.02rem;
+    }
+
+    .capability-card p {
+      margin: 0;
+      color: #675744;
+      font-size: .85rem;
+      line-height: 1.7;
+    }
+
+    /* CALL TO ACTION */
+
+    .cta-section {
+      padding: 32px 0;
+      background: var(--dark-brown);
+      color: var(--cream);
+    }
+
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .cta-copy .eyebrow {
+      color: var(--lime);
+    }
+
+    .cta-copy h2 {
+      margin: 10px 0 8px;
+      font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+    }
+
+    .cta-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      flex-shrink: 0;
+      padding: 13px 18px;
+      background: var(--sand);
+      color: var(--walnut);
+      font-size: .87rem;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    /* ORIGINAL SITE FOOTER */
+
+    footer {
+      padding: 30px 0;
+      background: var(--deep);
+      color: var(--cream);
+      border-top: 1px solid var(--line);
+    }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .copyright {
+      color: #c3bba7;
+      font-size: .8rem;
+    }
+
+    .footlinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: #ded6c2;
+      font-size: .82rem;
+    }
+
+    .footlinks a:hover {
+      color: var(--lime);
+    }
+
+    /* RESPONSIVE LAYOUT */
+
+    @media (max-width: 800px) {
+      .links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        background: var(--deep);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .links.open {
+        display: flex;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      .hero-grid {
+        gap: 24px;
+      }
+
+      .forest-visual {
+        min-height: 350px;
+      }
+
+      .summary-grid {
+        gap: 27px;
+      }
+
+      .foot {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        width: calc(100% - 32px);
+      }
+
+      .nav {
+        min-height: 74px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .about-hero {
+        padding: 30px 0;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2.5rem, 11vw, 3.5rem);
+      }
+
+      .forest-visual {
+        min-height: 320px;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .summary-section,
+      .mission-section,
+      .capabilities-section {
+        padding: 30px 0;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .mission-panel {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 20px;
+      }
+
+      .principles-grid,
+      .capability-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      .capabilities-header {
+        display: block;
+      }
+
+      .capabilities-header .section-copy {
+        margin-top: 12px;
+      }
+
+      .cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .foot {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ORIGINAL ECONETICS HEADER -->
+  <header class="header">
+    <div class="wrap nav">
+
+      <a class="brand" href="../index.html" aria-label="ECONETICS homepage">
+  <img
+    src="../assets/images/econetics-logo-circle.png"
+    alt="ECONETICS logo"
+    class="brand-logo"
+  />
+
+  <span>
+    ECONETICS
+    <small>WILDLIFE • BIOLOGY • CONSERVATION</small>
+  </span>
+</a>
+      <button class="menu" onclick="toggleMenu()"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+              aria-controls="links">☰</button>
+
+      <nav class="links" id="links">
+        <a class="active" href="about.html" onclick="closeMenu()">About</a>
+        <a href="services.html" onclick="closeMenu()">Services</a>
+        <a href="contact.html" onclick="closeMenu()">Contact</a>
+        <a class="navbtn" href="discuss-project.html" onclick="closeMenu()">Discuss a project ↗</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ABOUT INTRODUCTION -->
+    <section class="about-hero">
+      <div class="wrap hero-grid">
+
+        <div class="hero-copy">
+          <div class="eyebrow">About ECONETICS</div>
+
+          <h1>
+            Conservation begins with <span>understanding.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Healthy ecosystems depend on good information, thoughtful
+            planning and collaboration.
+          </p>
+
+          <p class="hero-description">
+            ECONETICS is an international wildlife biology and conservation
+            consultancy focused on translating ecological questions into
+            clear, practical next steps.
+          </p>
+
+          <a class="btn primary" href="discuss-project.html">
+            Work with ECONETICS ↗
+          </a>
+        </div>
+
+        <div class="forest-visual">
+          <img
+            src="../assets/images/rainforest.jpg"
+            alt="Dense tropical rainforest with trees and lush green vegetation"
+            fetchpriority="high"
+          >
+
+          <div class="visual-label">
+            <strong>Understand nature. Inform action.</strong>
+            <span>Bringing ecological evidence into real-world decisions.</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CORE VALUES -->
+    <section class="values-strip">
+      <div class="wrap values-grid">
+
+        <div class="value-item">
+          <span class="value-check">✓</span>
+          <div>
+            <strong>Science-led</strong>
+            <p>Decisions grounded in evidence and ecological context.</p>
+          </div>
+        </div>
+
+        <div class="value-item">
+          <span class="value-check">✓</span>
+          <div>
+            <strong>Collaborative</strong>
+            <p>Shaped around project goals and stakeholder needs.</p>
+          </div>
+        </div>
+
+        <div class="value-item">
+          <span class="value-check">✓</span>
+          <div>
+            <strong>Action-oriented</strong>
+            <p>Findings communicated clearly for practical use.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXECUTIVE SUMMARY -->
+    <section class="summary-section">
+      <div class="wrap summary-grid">
+
+        <div>
+          <div class="eyebrow">Executive summary</div>
+          <h2>Credible expertise for responsible development.</h2>
+        </div>
+
+        <div class="summary-copy">
+          <p>
+            <strong>ECONETICS</strong> works with organisations, researchers,
+            communities and project teams seeking to better understand
+            wildlife and habitats, manage environmental challenges and
+            support responsible conservation outcomes.
+          </p>
+
+          <p>
+            We provide wildlife biology, botanical, agricultural, ecological
+            and Geographical Information Systems (GIS) consulting services,
+            with conservation at the heart of sustainable development.
+          </p>
+
+          <p>
+            Our work connects scientific knowledge, modern technology and
+            responsible land use to help development and tourism sectors
+            make informed decisions about natural resources.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MISSION AND PRINCIPLES -->
+    <section class="mission-section">
+      <div class="wrap">
+
+        <div class="mission-panel">
+          <div class="eyebrow">Our mission</div>
+          <h2>
+            To establish sustainable conservation linkages on any development
+            using science, modern technology, natural resources and
+            responsible land use.
+          </h2>
+        </div>
+
+        <div class="principles-grid">
+
+          <article class="principle-card">
+            <span class="principle-number">01 / SCIENCE</span>
+            <h3>Scientific rigour</h3>
+            <p>
+              The use of established methodologies and practices to guide
+              assessment and recommendations.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <span class="principle-number">02 / COMPLIANCE</span>
+            <h3>Regulatory approvals</h3>
+            <p>
+              Securing required approvals through established protocols
+              and providing solutions promptly.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <span class="principle-number">03 / TECHNOLOGY</span>
+            <h3>Spatial intelligence</h3>
+            <p>
+              The use of modern mapping and modelling to better understand
+              places, patterns and ecological relationships.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE CAPABILITIES -->
+    <section class="capabilities-section">
+      <div class="wrap">
+
+        <div class="capabilities-header">
+          <div>
+            <div class="eyebrow">What we do</div>
+            <h2 class="section-title">Core capabilities</h2>
+          </div>
+
+          <p class="section-copy">
+            Specialized services to assess environmental conditions,
+            understand species and habitats, and support practical
+            conservation and restoration work.
+          </p>
+        </div>
+
+        <div class="capability-grid">
+
+          <article class="capability-card">
+            <div class="capability-top">
+              <span class="capability-number">CAPABILITY 01</span>
+              <span class="capability-icon" aria-hidden="true">◎</span>
+            </div>
+            <h3>EIA &amp; Regulatory Compliance</h3>
+            <p>
+              Conducting Environmental Impact Assessments (EIAs) when
+              required, ensuring policy compliance, and supporting the
+              implementation of mitigation measures.
+            </p>
+          </article>
+
+          <article class="capability-card">
+            <div class="capability-top">
+              <span class="capability-number">CAPABILITY 02</span>
+              <span class="capability-icon" aria-hidden="true">♧</span>
+            </div>
+            <h3>Species &amp; Habitat Documentation</h3>
+            <p>
+              Developing inventories and carrying out protocol-based
+              monitoring and mapping to document species and habitats.
+            </p>
+          </article>
+
+          <article class="capability-card">
+            <div class="capability-top">
+              <span class="capability-number">CAPABILITY 03</span>
+              <span class="capability-icon" aria-hidden="true">⌖</span>
+            </div>
+            <h3>GIS &amp; Spatial Modelling</h3>
+            <p>
+              Integrating species distribution models, drone photogrammetry
+              and sustainable corridor analysis to inform spatial planning.
+            </p>
+          </article>
+
+          <article class="capability-card">
+            <div class="capability-top">
+              <span class="capability-number">CAPABILITY 04</span>
+              <span class="capability-icon" aria-hidden="true">❧</span>
+            </div>
+            <h3>Restoration Management</h3>
+            <p>
+              Improving wetland ecosystems and terrestrial environments
+              through practical invasive-species eradication solutions
+              and sustainable monitoring.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT CTA -->
+    <section class="cta-section">
+      <div class="wrap cta-inner">
+
+        <div class="cta-copy">
+          <div class="eyebrow">Partner with ECONETICS</div>
+          <h2>Let’s turn your conservation challenge into a clear plan of action.</h2>
+          <p>
+            Discuss your development, research or conservation needs
+            with ECONETICS.
+          </p>
+        </div>
+
+        <a class="cta-btn" href="discuss-project.html">
+          Discuss a project ↗
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ORIGINAL ECONETICS FOOTER -->
+  <footer>
+  <div class="wrap foot">
+
+    <a class="brand" href="../index.html" aria-label="ECONETICS homepage">
+      <img
+        src="../assets/images/econetics-logo-circle.png"
+        alt="ECONETICS logo"
+        class="brand-logo"
+      />
+
+      <span>
+        ECONETICS
+        <small>WILDLIFE • BIOLOGY • CONSERVATION</small>
+      </span>
+    </a>
+
+    <div class="copyright">
+      © <span id="year"></span> ECONETICS. Science for a wilder future.
+    </div>
+
+    <div class="footlinks">
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+  </div>
+</footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("links");
+      const button = document.querySelector(".menu");
+      const isOpen = nav.classList.toggle("open");
+
+      button.setAttribute("aria-expanded", String(isOpen));
+      button.textContent = isOpen ? "✕" : "☰";
+    }
+
+    function closeMenu() {
+      const nav = document.getElementById("links");
+      const button = document.querySelector(".menu");
+
+      nav.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = "☰";
+    }
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
