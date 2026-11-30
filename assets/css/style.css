@@ -3151,3 +3151,345 @@ footer .brand-logo {
     border-radius: 50%;
     flex-shrink: 0;
 }
+
+
+/* =========================================================
+   RESPONSIVE REFINEMENT — header, navigation and all screens
+   ========================================================= */
+
+/* Prevent accidental horizontal page overflow without hiding content. */
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: clip;
+}
+
+img,
+video,
+iframe,
+svg {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+.wrap {
+    width: min(1140px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+/* Keep the header and menu inside the viewport at every breakpoint. */
+.header {
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    z-index: 1000;
+}
+
+.header .nav {
+    position: relative;
+    width: min(1140px, calc(100% - 48px));
+    min-width: 0;
+    min-height: 84px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(10px, 2vw, 24px);
+}
+
+.header .brand {
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+    gap: 10px;
+}
+
+.header .brand > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.header .brand small {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.header .links {
+    min-width: 0;
+}
+
+.header .menu {
+    display: none;
+    flex: 0 0 48px;
+    width: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    margin: 0;
+    font-size: 1.45rem;
+    line-height: 1;
+    color: #e8dfc9;
+    background: transparent;
+    border: 1px solid rgba(232, 223, 201, .55);
+    border-radius: 4px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.header .menu:focus-visible,
+.header .links a:focus-visible {
+    outline: 2px solid #d5e5a1;
+    outline-offset: 4px;
+}
+
+/* Switch to the compact menu before the full navigation becomes cramped. */
+@media (max-width: 900px) {
+    .header .nav {
+        min-height: 76px;
+    }
+
+    .header .menu {
+        display: inline-flex;
+    }
+
+    .header .links,
+    body.inner-page .header .links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: -24px;
+        right: -24px;
+        width: auto;
+        max-width: none;
+        max-height: min(70vh, 520px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        z-index: 1100;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 24px 20px;
+        margin: 0;
+        background: #102e28;
+        border-top: 1px solid rgba(232, 223, 201, .15);
+        border-bottom: 1px solid rgba(232, 223, 201, .2);
+        box-shadow: 0 14px 24px rgba(0, 0, 0, .22);
+        transform: none;
+    }
+
+    .header .links.open,
+    body.inner-page .header .links.open {
+        display: flex;
+    }
+
+    .header .links a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 0;
+        white-space: normal;
+    }
+
+    .header .links .navbtn {
+        justify-content: center;
+        width: 100%;
+        margin-top: 8px;
+        padding: 12px 14px;
+    }
+}
+
+/* Phones: compact brand, generous tap targets and fluid hero typography. */
+@media (max-width: 600px) {
+    .wrap,
+    .header .nav {
+        width: calc(100% - 32px);
+    }
+
+    .header .nav {
+        min-height: 72px;
+        gap: 8px;
+    }
+
+    .header .brand {
+        gap: 8px;
+        letter-spacing: .08em;
+        font-size: clamp(.92rem, 4vw, 1.05rem);
+    }
+
+    .header .brand .brand-logo {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px;
+    }
+
+    .header .brand small {
+        font-size: clamp(.43rem, 1.8vw, .55rem);
+        line-height: 1.35;
+        letter-spacing: .06em;
+    }
+
+    .header .menu {
+        flex-basis: 46px;
+        width: 46px;
+        min-width: 46px;
+        min-height: 46px;
+    }
+
+    .header .links,
+    body.inner-page .header .links {
+        left: -16px;
+        right: -16px;
+        padding-inline: 16px;
+    }
+
+    .home-page .home-hero,
+    .home-page .home-hero-inner {
+        min-height: 0;
+    }
+
+    .home-page .home-hero-inner {
+        padding-top: clamp(64px, 12vh, 100px);
+        padding-bottom: clamp(64px, 12vh, 100px);
+    }
+
+    .home-page .home-hero-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .home-page .home-hero h1 {
+        font-size: clamp(2.35rem, 10.5vw, 3.8rem);
+        line-height: 1.02;
+        overflow-wrap: anywhere;
+    }
+
+    .home-page .home-hero-content > p {
+        font-size: clamp(.98rem, 3.8vw, 1.08rem);
+        line-height: 1.7;
+    }
+
+    .home-page .home-hero .actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .home-page .home-hero .actions .btn {
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .home-page .home-hero .note {
+        align-items: flex-start;
+        font-size: .82rem;
+        line-height: 1.5;
+    }
+
+    .home-page .stripgrid,
+    .stripgrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cards,
+    .home-page .home-service-grid,
+    .home-page .fieldwork-gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .foot,
+    .bandinner {
+        flex-wrap: wrap;
+    }
+}
+
+/* Narrow phones and small portrait screens. */
+@media (max-width: 360px) {
+    .wrap,
+    .header .nav {
+        width: calc(100% - 24px);
+    }
+
+    .header .nav {
+        gap: 6px;
+    }
+
+    .header .brand {
+        gap: 6px;
+        font-size: .88rem;
+        letter-spacing: .06em;
+    }
+
+    .header .brand .brand-logo {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px;
+    }
+
+    .header .brand small {
+        font-size: .4rem;
+        letter-spacing: .035em;
+    }
+
+    .header .menu {
+        flex-basis: 44px;
+        width: 44px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .home-page .home-hero h1 {
+        font-size: clamp(2.1rem, 10vw, 2.5rem);
+    }
+
+    .home-page .stripgrid,
+    .stripgrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Wider phones in landscape and short browser windows. */
+@media (max-height: 500px) and (max-width: 900px) {
+    .header .links,
+    body.inner-page .header .links {
+        max-height: 65vh;
+    }
+
+    .home-page .home-hero-inner {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+}
+
+/* Avoid animation for visitors who request reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
