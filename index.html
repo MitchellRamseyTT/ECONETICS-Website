@@ -42,17 +42,20 @@
       </a>
 
       <button
+        type="button"
         aria-expanded="false"
-        aria-label="Toggle navigation"
+        aria-controls="links"
+        aria-label="Open navigation"
         class="menu"
-        onclick="toggleMenu()"
-      >☰</button>
+      >
+        <span class="menu-icon" aria-hidden="true">☰</span>
+      </button>
 
       <nav class="links" id="links">
-        <a href="pages/about.html" onclick="closeMenu()">About</a>
-        <a href="pages/services.html" onclick="closeMenu()">Services</a>
-        <a href="pages/contact.html" onclick="closeMenu()">Contact</a>
-        <a class="navbtn" href="pages/discuss-project.html" onclick="closeMenu()">
+        <a href="pages/about.html">About</a>
+        <a href="pages/services.html">Services</a>
+        <a href="pages/contact.html">Contact</a>
+        <a class="navbtn" href="pages/discuss-project.html">
           Discuss a project ↗
         </a>
       </nav>
@@ -517,5 +520,50 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+
+  <script>
+    (() => {
+      const menuButton = document.querySelector(".menu");
+      const navigation = document.getElementById("links");
+
+      if (!menuButton || !navigation) return;
+
+      const closeMenu = () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+      };
+
+      const toggleMenu = () => {
+        const isOpen = navigation.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      };
+
+      menuButton.addEventListener("click", toggleMenu);
+
+      navigation.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeMenu();
+          menuButton.focus();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
+          closeMenu();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.matchMedia("(min-width: 901px)").matches) closeMenu();
+      });
+    })();
+  </script>
+
 </body>
 </html>
