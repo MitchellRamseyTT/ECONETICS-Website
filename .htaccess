@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# Redirect old service URLs to /services/...
+RewriteRule ^pages/(biodiversity-assessment|conservation-planning|impact-mitigation|monitoring-evaluation|training-knowledge|wildlife-biology)(\.html)?/?$ /services/$1 [R=301,L,NC]
+
+# Redirect other old page URLs to clean URLs
+RewriteRule ^pages/(about|contact|discuss-project|services)(\.html)?/?$ /$1 [R=301,L,NC]
+
+# Main Services page
+RewriteRule ^services/?$ pages/services.html [L,NC]
+
+# Individual service pages
+RewriteRule ^services/(biodiversity-assessment|conservation-planning|impact-mitigation|monitoring-evaluation|training-knowledge|wildlife-biology)/?$ pages/$1.html [L,NC]
+
+# Other main pages
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(about|contact|discuss-project)/?$ pages/$1.html [L,NC]
