@@ -3492,4 +3492,13 @@ img {
         transition-duration: .01ms !important;
     }
 }
+.phone-numbers {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
 
+.phone-numbers .contact-link {
+  display: inline-block;
+}
