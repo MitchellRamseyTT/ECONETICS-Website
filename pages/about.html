@@ -1051,25 +1051,30 @@
     </div>
   </footer>
 
-  <script>
-    function toggleMenu() {
-      const nav = document.getElementById("links");
-      const button = document.querySelector(".menu");
-      const isOpen = nav.classList.toggle("open");
+  
+<script>
+  function toggleMenu() {
+    const nav = document.getElementById("links");
+    const button = document.querySelector(".menu");
+    const isOpen = nav.classList.toggle("open");
 
-      button.setAttribute("aria-expanded", String(isOpen));
-      button.textContent = isOpen ? "✕" : "☰";
-    }
+    button.setAttribute("aria-expanded", String(isOpen));
+    button.textContent = isOpen ? "✕" : "☰";
+  }
 
-    function closeMenu() {
-      const nav = document.getElementById("links");
-      const button = document.querySelector(".menu");
+  function closeMenu() {
+    const nav = document.getElementById("links");
+    const button = document.querySelector(".menu");
 
-      nav.classList.remove("open");
-      button.setAttribute("aria-expanded", "false");
-      button.textContent = "☰";
-    }
-  </script>
+    nav.classList.remove("open");
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = "☰";
+  }
+
+  // Automatically update the copyright year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
 
 </body>
 </html>
